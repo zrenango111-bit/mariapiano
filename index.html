@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conectando ao atendimento…</title>
+  <meta name="robots" content="noindex">
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1340437648083801');
+  fbq('track', 'PageView');
+  fbq('trackCustom', 'IntermediaryView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1340437648083801&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; padding:0; display:flex; min-height:100vh; align-items:center; justify-content:center; background:#f7f7f7; }
+    .card { background:#fff; padding:28px; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.08); max-width:560px; width:90%; text-align:center; }
+    h1 { margin:0 0 8px; font-size:22px; }
+    p { margin:8px 0; color:#444; }
+    .btn { display:inline-block; margin-top:16px; background:#25D366; color:#fff; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700; }
+    .muted { font-size:13px; color:#777; margin-top:10px; }
+    .spinner { margin:16px auto 6px; width:36px; height:36px; border:4px solid #e6e6e6; border-top-color:#25D366; border-radius:50%; animation:spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner"></div>
+    <h1>Conectando você ao atendimento…</h1>
+    <p>Isso pode levar alguns segundos. Seu atendimento é pelo WhatsApp.</p>
+    <a class="btn" href="https://wa.me/5535998541230?text=Ol%C3%A1%20Renan%2C%20Tenho%20muito%20interesse%20no%20seu%20produto%2C%20pode%20me%20dar%20mais%20informa%C3%A7%C3%B5es%20por%20favor%20%3F" id="cta">Abrir WhatsApp agora</a>
+    <p class="muted">Caso não abra automaticamente, toque no botão acima.</p>
+  </div>
+
+  <script>
+    // Redireciona após 2 segundos para o WhatsApp (tempo para o Pixel registrar)
+    setTimeout(function(){
+      fbq('trackCustom', 'GoToWhatsApp');
+      window.location.href = "https://wa.me/5535998541230?text=Ol%C3%A1%20Renan%2C%20Tenho%20muito%20interesse%20no%20seu%20produto%2C%20pode%20me%20dar%20mais%20informa%C3%A7%C3%B5es%20por%20favor%20%3F";
+    }, 2000);
+
+    // Se der erro no redirecionamento automático, o usuário ainda pode clicar no botão
+    document.getElementById('cta').addEventListener('click', function(){
+      fbq('trackCustom', 'ClickWhatsApp');
+    });
+  </script>
+</body>
+</html>
